@@ -5,9 +5,26 @@ const rateLimit = require("express-rate-limit");
 require("dotenv").config();
 
 const app = express();
+app.set("trust proxy", 1);
+const configuredOrigin = (process.env.CLIENT_URL || "https://manojmishrahpopbh.vercel.app").replace(/\/+$/, "");
+const allowedOrigins = new Set([
+  configuredOrigin,
+  "https://manojmishrahpopbh.vercel.app",
+  "https://localhost",
+  "http://localhost",
+  "http://localhost:3000",
+  "capacitor://localhost",
+]);
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL ||  "https://manojmishrahpopbh.vercel.app/",
+    origin: (origin, callback) => {
+      // Allow requests with no origin (mobile apps, curl) or whitelisted web/Capacitor origins
+      if (!origin || allowedOrigins.has(origin.replace(/\/+$/, ""))) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );
@@ -20,6 +37,10 @@ app.use(
     max: 100,
   })
 );
+
+app.get("/health", (req, res) => {
+  res.json({ ok: true });
+});
 
 app.use("/api/login", require("./routes/loginRoute"));
 app.use("/api/auth", require("./routes/authRoutes"));

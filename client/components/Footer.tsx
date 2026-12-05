@@ -5,6 +5,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "@/lib/i18n";
 import { useSettings, formatTelHref } from "@/lib/settings";
+import { openExternalUrl } from "@/lib/capacitor";
 
 type LegalTab = "privacy" | "terms" | "cookie" | "data" | "refund";
 
@@ -79,13 +80,13 @@ export default function Footer() {
                 {/* 🔹 COLUMN 1: BRAND IDENTITY */}
                 <div className="space-y-4">
                     <div className="flex items-center gap-3">
-                        <div className="p-1 rounded bg-amber-500/10 border border-amber-500/20">
+                        <div className="p-1 shrink-0 rounded bg-amber-500/10 border border-amber-500/20">
                             <Image
                                 src="/india-post.png"
                                 width={38}
                                 height={38}
                                 alt="India Post logo"
-                                className="brightness-110 drop-shadow-md"
+                                className="w-[38px] h-[38px] object-contain brightness-110 drop-shadow-md"
                             />
                         </div>
                         <h2 className="font-extrabold text-xl text-white tracking-tight">
@@ -147,7 +148,7 @@ export default function Footer() {
                         </p>
                     </div>
                     <button 
-                        onClick={() => window.open(`https://maps.google.com/?q=${encodeURIComponent(settings.officeAddress)}`, "_blank")}
+                        onClick={() => openExternalUrl(`https://maps.google.com/?q=${encodeURIComponent(settings.officeAddress)}`)}
                         className="mt-4 w-full py-2 bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700/60 hover:border-slate-600 rounded-xl text-[11px] font-bold tracking-wider uppercase transition-all cursor-pointer"
                     >
                         {t("footer.directionsBtn")}

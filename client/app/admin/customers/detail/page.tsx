@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { apiUrl } from "@/lib/api";
 import { useSettings, formatWhatsAppUrl } from "@/lib/settings";
 import { motion, AnimatePresence } from "framer-motion";
@@ -33,11 +33,11 @@ function toDateInput(value?: string | null): string {
     return Number.isNaN(d.getTime()) ? "" : d.toISOString().split("T")[0];
 }
 
-export default function CustomerDetail() {
-    const params = useParams();
+function CustomerDetailContent() {
+    const searchParams = useSearchParams();
     const router = useRouter();
     const { settings } = useSettings();
-    const phone = params?.phone;
+    const phone = searchParams.get("phone") || "";
 
     const [user, setUser] = useState<Customer | null>(null);
     const [loading, setLoading] = useState(true);
@@ -66,11 +66,15 @@ export default function CustomerDetail() {
     const [resettingPassword, setResettingPassword] = useState(false);
 
     useEffect(() => {
-        if (!phone) return;
+        if (!phone) {
+            setError("No account number specified.");
+            setLoading(false);
+            return;
+        }
 
         let active = true;
 
-        fetch(apiUrl(`/api/customers/${phone}`), {
+        fetch(apiUrl(`/api/customers/${encodeURIComponent(phone)}`), {
             cache: "no-store",
             headers: {
                 Authorization: `Bearer ${localStorage.getItem("adminToken") || ""}`,
@@ -554,5 +558,19 @@ function DetailRow({ label, value }: { label: string; value: string }) {
             <span className="text-slate-500 font-medium">{label}</span>
             <span className="font-bold text-slate-850 text-right">{value}</span>
         </div>
+    );
+}
+
+export default function CustomerDetailPage() {
+    return (
+        <Suspense
+            fallback={
+                <div className="flex items-center justify-center p-12">
+                    <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">Loading Customer...</span>
+                </div>
+            }
+        >
+            <CustomerDetailContent />
+        </Suspense>
     );
 }

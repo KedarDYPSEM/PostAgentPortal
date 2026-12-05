@@ -1,7 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
 
 const outfit = Outfit({
@@ -74,6 +74,13 @@ export const metadata: Metadata = {
 
 import { I18nProvider } from "@/lib/i18n";
 import { SettingsProvider } from "@/lib/settings";
+import CapacitorInit from "@/components/CapacitorInit";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export default function RootLayout({
   children,
@@ -84,6 +91,7 @@ export default function RootLayout({
     <html lang="en" className={`${outfit.variable}`}>
       <meta name="google-site-verification" content="6Xnbq-3OC8tH2EZ7_acIb9Bf49spiVVl_Y57eZ3Z5Gw" />
       <body className="bg-slate-50 text-slate-900 antialiased font-sans">
+        <CapacitorInit />
         <SettingsProvider>
           <I18nProvider>
             {/* 🔝 FIXED NAVBAR */}

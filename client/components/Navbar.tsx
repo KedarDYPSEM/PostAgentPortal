@@ -56,15 +56,14 @@ export default function Navbar() {
                     className="flex items-center gap-3 cursor-pointer group transition-all duration-200 hover:scale-[1.02]"
                     onClick={() => router.push("/")}
                 >
-                    <div className="relative overflow-hidden rounded-lg p-1 bg-gradient-to-tr from-amber-50 to-orange-100 border border-orange-200/55 group-hover:scale-105 transition-all duration-200">
+                    <div className="relative shrink-0 overflow-hidden rounded-lg p-1 bg-gradient-to-tr from-amber-50 to-orange-100 border border-orange-200/55 group-hover:scale-105 transition-all duration-200">
                         <Image
                             src="/india-post.png"
                             alt="India Post Logo"
                             width={42}
                             height={42}
-                            style={{ width: "auto", height: "auto" }}
                             priority
-                            className="drop-shadow-sm"
+                            className="w-[42px] h-[42px] object-contain drop-shadow-sm"
                         />
                     </div>
                     <div>

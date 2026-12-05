@@ -552,7 +552,7 @@ export default function CustomersPage() {
                                         <td className="p-4 text-center">
                                             <div className="flex items-center justify-center gap-1.5">
                                                 <button
-                                                    onClick={() => router.push(`/admin/customers/${customer.phone}`)}
+                                                    onClick={() => router.push(`/admin/customers/detail?phone=${encodeURIComponent(customer.phone)}`)}
                                                     className="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg border border-slate-200 transition cursor-pointer"
                                                 >
                                                     Details / Edit

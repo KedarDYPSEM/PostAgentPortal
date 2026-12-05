@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from "react";
 import { apiUrl } from "@/lib/api";
+import { shareOrDownloadBase64File } from "@/lib/capacitor";
 import { useSettings, formatWhatsAppUrl } from "@/lib/settings";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -575,7 +576,12 @@ export default function CollectionsPage() {
         const worksheet = XLSX.utils.json_to_sheet(data);
         const workbook = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(workbook, worksheet, sheetName);
-        XLSX.writeFile(workbook, `${title}_${cycle}.xlsx`);
+        const fileName = `${title}_${cycle}.xlsx`;
+        const base64 = XLSX.write(workbook, { bookType: "xlsx", type: "base64" });
+        const shared = await shareOrDownloadBase64File(fileName, base64);
+        if (!shared) {
+            XLSX.writeFile(workbook, fileName);
+        }
     };
 
     const exportPDF = async (isPaid: boolean) => {
@@ -639,7 +645,11 @@ export default function CollectionsPage() {
         });
 
         const fileName = isPaid ? `Paid_Report_${cycle}` : `Unpaid_Report_${cycle}`;
-        doc.save(`${fileName}.pdf`);
+        const dataUri = doc.output("datauristring");
+        const shared = await shareOrDownloadBase64File(`${fileName}.pdf`, dataUri);
+        if (!shared) {
+            doc.save(`${fileName}.pdf`);
+        }
     };
 
     const renderModeBadge = (c: CollectionDetails) => {

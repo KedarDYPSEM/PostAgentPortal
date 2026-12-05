@@ -736,7 +736,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
           localStorage.removeItem("token");
           localStorage.removeItem("user");
           alert("Session timed out due to inactivity. / निष्क्रियता के कारण आपका सत्र समाप्त हो गया है।");
-          window.location.href = "/login";
+          window.location.href = "/login/";
         }, 5 * 60 * 1000);
       }
     };

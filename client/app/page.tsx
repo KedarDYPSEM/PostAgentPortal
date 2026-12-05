@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { apiUrl } from "@/lib/api";
+import { openExternalUrl } from "@/lib/capacitor";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/lib/i18n";
@@ -523,7 +524,7 @@ export default function HomePage() {
                 </button>
 
                 <button
-                  onClick={() => window.open(formatTelHref(settings.contactPhone))}
+                  onClick={() => openExternalUrl(formatTelHref(settings.contactPhone))}
                   className="group relative flex flex-col items-start p-4 rounded-2xl border border-emerald-100/70 bg-gradient-to-br from-emerald-50/70 to-teal-50/20 hover:from-emerald-50 hover:to-teal-50/40 hover:shadow-md hover:scale-[1.01] active:scale-[0.99] transition-all text-left cursor-pointer"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500 text-white text-base shadow-sm group-hover:scale-110 transition-transform">

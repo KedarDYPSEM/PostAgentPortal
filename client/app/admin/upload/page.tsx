@@ -225,7 +225,11 @@ export default function Upload() {
                         <input
                             ref={fileInputRef}
                             type="file"
-                            accept={importMode === "pdfOverwrite" ? ".pdf" : ".json,.xlsx,.xls"}
+                            accept={
+                                importMode === "pdfOverwrite"
+                                    ? ".pdf,application/pdf"
+                                    : ".json,.xlsx,.xls,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel"
+                            }
                             onChange={handleFileChange}
                             className="hidden"
                             disabled={uploading}

@@ -239,7 +239,7 @@ export default function Dashboard() {
                                         </td>
                                         <td className="p-3 text-right">
                                             <button
-                                                onClick={() => router.push(`/admin/customers/${c.phone}`)}
+                                                onClick={() => router.push(`/admin/customers/detail?phone=${encodeURIComponent(c.phone)}`)}
                                                 className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-[11px] cursor-pointer"
                                             >
                                                 View Ledger
