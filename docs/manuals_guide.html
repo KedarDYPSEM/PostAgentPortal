@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manoj Mishra Post Office Portal - Interactive Manual & Guide</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* CSS System Design Tokens */
+    :root {
+      --primary: #DC2626; /* India Post Red */
+      --secondary: #F59E0B; /* Gold/Amber */
+      --success: #10B981; /* Emerald Green */
+      --danger: #EF4444; /* Rose Red */
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+      --font-outfit: 'Outfit', sans-serif;
+      --font-inter: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-inter);
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--slate-900) 0%, #1e1b4b 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 5px solid var(--primary);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(220,38,38,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .header-content {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-family: var(--font-outfit);
+      font-size: 2.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: var(--slate-100);
+      max-width: 600px;
+      margin: 0 auto 25px auto;
+      font-weight: 300;
+    }
+
+    /* Interactive Menu Controls */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 30px auto;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .btn-tab {
+      font-family: var(--font-outfit);
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      background-color: white;
+      color: var(--slate-800);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-tab:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-tab.active {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-lang {
+      font-family: var(--font-outfit);
+      padding: 10px 20px;
+      border: 2px solid var(--slate-800);
+      border-radius: 30px;
+      background: transparent;
+      color: var(--slate-800);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-lang.active {
+      background-color: var(--slate-800);
+      color: white;
+    }
+
+    .btn-print {
+      background-color: var(--success);
+      color: white;
+      font-family: var(--font-outfit);
+      padding: 14px 28px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-print:hover {
+      background-color: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px rgba(16, 185, 129, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Glass Cards */
+    .card {
+      background: white;
+      border-radius: 20px;
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      padding: 40px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.02), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+      margin-bottom: 30px;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .guide-section {
+      display: none;
+    }
+
+    .guide-section.active {
+      display: block;
+      animation: fadeIn 0.6s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-headers */
+    h2 {
+      font-family: var(--font-outfit);
+      font-size: 2rem;
+      margin-bottom: 25px;
+      color: var(--slate-900);
+      border-left: 5px solid var(--primary);
+      padding-left: 15px;
+    }
+
+    /* Accordion (Steps) */
+    .step-container {
+      margin-top: 20px;
+    }
+
+    .step-header {
+      background-color: var(--slate-100);
+      padding: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-family: var(--font-outfit);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .step-header:hover {
+      background-color: #e2e8f0;
+      border-color: #cbd5e1;
+    }
+
+    .step-content {
+      padding: 20px 25px;
+      border-left: 3px solid var(--primary);
+      margin-left: 10px;
+      margin-bottom: 20px;
+      display: none;
+      background-color: white;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .step-content.open {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; overflow: hidden; }
+      to { opacity: 1; max-height: 1000px; }
+    }
+
+    .step-number {
+      background-color: var(--primary);
+      color: white;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 10px;
+      font-size: 0.9rem;
+    }
+
+    /* Screenshots placeholder styling */
+    .screenshot-box {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      color: #475569;
+      font-weight: 500;
+      margin: 20px 0;
+      font-family: var(--font-outfit);
+      font-size: 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .screenshot-box svg {
+      width: 48px;
+      height: 48px;
+      fill: #64748b;
+    }
+
+    /* General lists and tables */
+    ul, ol {
+      margin-left: 25px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Translation Classes */
+    .lang-en, .lang-hi {
+      display: none;
+    }
+
+    [data-lang="en"] .lang-en {
+      display: block;
+    }
+
+    [data-lang="hi"] .lang-hi {
+      display: block;
+    }
+
+    /* PRINT-SPECIFIC CSS RULES (Compiling to PDF) */
+    @media print {
+      body {
+        background-color: white;
+        color: black;
+        font-size: 11pt;
+        padding-bottom: 0;
+      }
+
+      header {
+        background: white !important;
+        color: black !important;
+        border-bottom: 3px solid black;
+        padding: 20px 0;
+      }
+
+      header h1 {
+        font-size: 20pt;
+      }
+
+      header p {
+        color: #333 !important;
+        font-size: 11pt;
+      }
+
+      /* Hide interactive buttons */
+      .controls, .btn-print, .step-icon {
+        display: none !important;
+      }
+
+      /* Make all accordion content visible at once */
+      .step-content {
+        display: block !important;
+        border-left: 2px solid #000 !important;
+        page-break-inside: avoid;
+      }
+
+      .card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin-bottom: 40px !important;
+        page-break-after: always;
+      }
+
+      .guide-section {
+        display: block !important;
+        opacity: 1 !important;
+      }
+
+      /* Always show both English and Hindi sections when printing */
+      .lang-en, .lang-hi {
+        display: block !important;
+        margin-bottom: 20px;
+      }
+
+      .lang-divider {
+        border-top: 1px dashed #ccc;
+        margin: 20px 0;
+        page-break-before: avoid;
+      }
+
+      .screenshot-box {
+        border: 1px solid #ccc !important;
+        background: #fafafa !important;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body data-lang="en">
+
+  <!-- Interactive Header -->
+  <header>
+    <div class="header-content">
+      <h1 class="lang-en">Manoj Mishra Savings Portal</h1>
+      <h1 class="lang-hi">मनोज मिश्रा बचत संग्रह पोर्टल</h1>
+      
+      <p class="lang-en">Official Guide Book for Customers and Agents</p>
+      <p class="lang-hi">ग्राहकों और एजेंटों के लिए आधिकारिक निर्देशिका</p>
+      
+      <!-- Lang Toggle Buttons -->
+      <div style="display: flex; justify-content: center; gap: 10px; margin-top: 10px;">
+        <button class="btn-lang active" onclick="setLanguage('en')">English</button>
+        <button class="btn-lang" onclick="setLanguage('hi')">हिंदी</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Main Options -->
+  <div class="controls">
+    <button class="btn-tab active" onclick="switchGuide('customer')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+      <span class="lang-en">Customer Guide</span>
+      <span class="lang-hi">ग्राहक निर्देशिका</span>
+    </button>
+    
+    <button class="btn-tab" onclick="switchGuide('agent')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      <span class="lang-en">Agent Guide</span>
+      <span class="lang-hi">अभिकर्ता निर्देशिका</span>
+    </button>
+    
+    <button class="btn-print" onclick="window.print()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z"/></svg>
+      <span class="lang-en">Save / Export as PDF</span>
+      <span class="lang-hi">पीडीएफ (PDF) डाउनलोड करें</span>
+    </button>
+  </div>
+
+  <div class="container">
+
+    <!-- ==================== CUSTOMER GUIDE SECTION ==================== -->
+    <div id="customer-guide" class="guide-section active">
+      
+      <div class="card">
+        <h2 class="lang-en">Customer User Guide & Operations</h2>
+        <h2 class="lang-hi">ग्राहक उपयोगकर्ता पुस्तिका और संचालन</h2>
+        
+        <div class="lang-en">
+          <p style="margin-bottom: 20px;">This manual guides depositors on how to register their mobile profiles, link multiple post office accounts, monitor savings balances, and verify cash deposits made through Agent Manoj Mishra.</p>
+        </div>
+        <div class="lang-hi">
+          <p style="margin-bottom: 20px;">यह पुस्तिका जमाकर्ताओं को यह सिखाती है कि वे अपने मोबाइल प्रोफाइल को कैसे पंजीकृत करें, डाकघर खातों को कैसे जोड़ें और एजेंट मनोज मिश्रा के माध्यम से जमा की गई नकद किस्तों को कैसे देखें।</p>
+        </div>
+
+        <div class="step-container">
+          
+          <!-- STEP 1 -->
+          <div class="step-header" onclick="toggleStep('cust-s1')">
+            <span><span class="step-number">1</span> 
+              <span class="lang-en">Profile Registration & Account Linking</span>
+              <span class="lang-hi">प्रोफ़ाइल पंजीकरण और खाता जोड़ना</span>
+            </span>
+            <span class="step-icon">▼</span>
+          </div>
+          <div id="cust-s1" class="step-content open">
+            <div class="lang-en">
+              <p>To view your passbook details online, you must create a profile:</p>
+              <ol>
+                <li>Click <strong>[Customer Login]</strong> in the top navigation menu, then click <strong>[Register]</strong>.</li>
+                <li>Fill out your Name, Email, Mobile Contact, and secure Password.</li>
+                <li>In the <strong>Account Numbers</strong> field, enter your 12-digit India Post account number. If you have more than one account, click <span class="highlight">+ Add Account</span>.</li>
+                <li>Submit the form by clicking <strong>[Create Account & Link Portfolio]</strong>.</li>
+              </ol>
+            </div>
+            <div class="lang-hi">
+              <p>अपनी पासबुक विवरण देखने के लिए प्रोफाइल बनाएं:</p>
+              <ol>
+                <li>ऊपर नेविगेशन मेनू में **[Customer Login]** पर क्लिक करें, फिर **[Register]** पर जाएं।</li>
+                <li>अपना नाम, ईमेल, मोबाइल नंबर और पासवर्ड दर्ज करें।</li>
+                <li>**Account Numbers** फ़ील्ड में अपना 12-अंकों का डाकघर खाता नंबर डालें। यदि अधिक खाते हैं, तो **[+ Add Account]** पर क्लिक करें।</li>
+              </ol>
+            </div>
+            <div class="screenshot-box">
+              <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+              <span class="lang-en">[SCREENSHOT: Customer Portal Registration Form]</span>
+              <span class="lang-hi">[स्क्रीनशॉट: ग्राहक पंजीकरण फॉर्म]</span>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-header" onclick="toggleStep('cust-s2')">
+            <span><span class="step-number">2</span> 
+              <span class="lang-en">Logging In (Mobile and PIN modes)</span>
+              <span class="lang-hi">लॉग इन करना (मोबाइल और पिन विकल्प)</span>
+            </span>
+            <span class="step-icon">▼</span>
+          </div>
+          <div id="cust-s2" class="step-content">
+            <div class="lang-en">
+              <p>You can access your balance records in two ways:</p>
+              <ul>
+                <li><strong>Mobile Login:</strong> Enter your registered contact phone and password.</li>
+                <li><strong>Legacy Login (No profile required):</strong> Enter your 12-digit Account Number. Enter the <span class="highlight">last 4 digits</span> of the account number as your PIN password.</li>
+              </ul>
+            </div>
+            <div class="lang-hi">
+              <p>आप दो तरीकों से लॉग इन कर सकते हैं:</p>
+              <ul>
+                <li>**मोबाइल लॉगिन:** अपना मोबाइल नंबर और पासवर्ड दर्ज करें।</li>
+                <li>**लिगेसी लॉगिन (त्वरित लॉगिन):** अपना 12-अंकों का खाता नंबर डालें और पासवर्ड में खाता नंबर के **अंतिम 4 अंकों** का पिन दर्ज करें।</li>
+              </ul>
+            </div>
+            <div class="screenshot-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+              <span class="lang-en">[SCREENSHOT: Customer Portal Login Options]</span>
+              <span class="lang-hi">[स्क्रीनशॉट: लॉगिन ऑप्शंस]</span>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="step-header" onclick="toggleStep('cust-s3')">
+            <span><span class="step-number">3</span> 
+              <span class="lang-en">Monitoring Your Savings Dashboard</span>
+              <span class="lang-hi">डैशबोर्ड पर बचत प्रगति देखना</span>
+            </span>
+            <span class="step-icon">▼</span>
+          </div>
+          <div id="cust-s3" class="step-content">
+            <div class="lang-en">
+              <p>Your dashboard displays:</p>
+              <ul>
+                <li><strong>Maturity Progress Circle:</strong> A radial indicator showing paid installments out of total plan target months (60 or 120 months).</li>
+                <li><strong>Balance Ledger:</strong> Chronological table of collections marked as "Paid" or "Pending".</li>
+                <li><strong>Receipt ID:</strong> The official post office stamp reference number.</li>
+              </ul>
+            </div>
+            <div class="lang-hi">
+              <p>आपके डैशबोर्ड पर दिखाई देता है:</p>
+              <ul>
+                <li>**परिपक्वता प्रगति चक्र:** कुल महीनों (60 या 120) में से जमा किस्तों का प्रतिशत।</li>
+                <li>**बचत खाता बही (Ledger Table):** आपके किस्तों की सूची और डाकघर रसीद आईडी।</li>
+              </ul>
+            </div>
+            <div class="screenshot-box">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <span class="lang-en">[SCREENSHOT: Customer Dashboard Page Details]</span>
+              <span class="lang-hi">[स्क्रीनशॉट: कस्टमर डैशबोर्ड विवरण]</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AGENT GUIDE SECTION ==================== -->
+    <div id="agent-guide" class="guide-section">
+      
+      <div class="card">
+        <h2 class="lang-en">Agent Operations & Administration</h2>
+        <h2 class="lang-hi">अभिकर्ता परिचालन और एडमिन मार्गदर्शिका</h2>
+        
+        <div class="lang-en">
+          <p style="margin-bottom: 20px;">This guide assists Agent Manoj Kumar Mishra in recording neighborhood cash payments, downloading reports, and uploading official India Post ledger files to sync balances.</p>
+        </div>
+        <div class="lang-hi">
+          <p style="margin-bottom: 20px;">यह मार्गदर्शिका एजेंट मनोज कुमार मिश्रा को नकद भुगतान रिकॉर्ड करने, रिपोर्ट डाउनलोड करने और डेटा सिंक करने के लिए पीडीएफ अपलोड करने में सहायता करती है।</p>
+        </div>
+
+        <div class="step-container">
+          
+          <!-- STEP 1 -->
+          <div class="step-header" onclick="toggleStep('agent-s1')">
+            <span><span class="step-number">1</span> 
+              <span class="lang-en">Recording Doorstep Collections</span>
+              <span class="lang-hi">घर-घर जाकर बचत संग्रह दर्ज करना</span>
+            </span>
+            <span class="step-icon">▼</span>
+          </div>
+          <div id="agent-s1" class="step-content open">
+            <div class="lang-en">
+              <ol>
+                <li>Go to the **Collections** section on the admin panel sidebar.</li>
+                <li>Search for the customer by name or their 12-digit account number.</li>
+                <li>In the dropdown, select the number of months the customer is paying for (1-12).</li>
+                <li>Click <strong>[✓ Collect Cash]</strong>. The status changes immediately.</li>
+                <li>If you make a mistake, click <strong>[Reset]</strong> to undo the payment.</li>
+              </ol>
+            </div>
+            <div class="lang-hi">
+              <ol>
+                <li>एडमिन पैनल में **Collections** टैब पर जाएं।</li>
+                <li>सर्च बार में ग्राहक का नाम या 12-अंकों का खाता नंबर डालकर खोजें।</li>
+                <li>ड्रॉपडाउन से चुनें कि ग्राहक ने कितने महीने (1-12) की किस्त दी है।</li>
+                <li>**[✓ Collect Cash]** पर क्लिक करें। प्रविष्टि का रंग हरा हो जाएगा।</li>
+              </ol>
+            </div>
+            <div class="screenshot-box">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.25z"/></svg>
+              <span class="lang-en">[SCREENSHOT: Collection Checklist Grid and selectors]</span>
+              <span class="lang-hi">[स्क्रीनशॉट: कलेक्शन चेकलिस्ट और सेलेक्टर्स]</span>
+            </div>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="step-header" onclick="toggleStep('agent-s2')">
+            <span><span class="step-number">2</span> 
+              <span class="lang-en">Syncing official India Post PDFs</span>
+              <span class="lang-hi">डाकघर पीडीएफ लेजर सिंक करना</span>
+            </span>
+            <span class="step-icon">▼</span>
+          </div>
+          <div id="agent-s2" class="step-content">
+            <div class="lang-en">
+              <p>To update all balances at once using the official India Post PDF:</p>
+              <ol>
+                <li>Click **Upload Ledger** in the sidebar.</li>
+                <li>Choose the PDF file downloaded from the India Post Agent Portal.</li>
+                <li>Click <strong>[Sync Ledger Database]</strong>. The balances and due dates will be automatically updated.</li>
+              </ol>
+            </div>
+            <div class="lang-hi">
+              <p>आधिकारिक डाकघर की पीडीएफ से एक साथ सभी का बैलेंस सिंक करने के लिए:</p>
+              <ol>
+                <li>साइडबार में **Upload Ledger** पर क्लिक करें।</li>
+                <li>डाकघर पोर्टल से डाउनलोड की गई पीडीएफ चुनें।</li>
+                <li>**[Sync Ledger Database]** पर क्लिक करें। डेटाबेस तुरंत अपडेट हो जाएगा।</li>
+              </ol>
+            </div>
+            <div class="screenshot-box">
+              <svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+              <span class="lang-en">[SCREENSHOT: Admin Sync PDF Page]</span>
+              <span class="lang-hi">[स्क्रीनशॉट: पीडीएफ अपलोड पेज]</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function setLanguage(lang) {
+      document.body.setAttribute('data-lang', lang);
+      
+      // Update toggle buttons active class
+      const buttons = document.querySelectorAll('.btn-lang');
+      buttons.forEach(btn => {
+        if (btn.innerText.toLowerCase().includes(lang === 'en' ? 'english' : 'हिंदी')) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    function switchGuide(type) {
+      // Hide all guide sections
+      const sections = document.querySelectorAll('.guide-section');
+      sections.forEach(sec => sec.classList.remove('active'));
+      
+      // Show active guide section
+      const activeSec = document.getElementById(`${type}-guide`);
+      if (activeSec) activeSec.classList.add('active');
+      
+      // Toggle tab active styles
+      const tabs = document.querySelectorAll('.btn-tab');
+      tabs.forEach(tab => {
+        if (tab.getAttribute('onclick').includes(type)) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+    }
+
+    function toggleStep(id) {
+      const content = document.getElementById(id);
+      if (content) {
+        content.classList.toggle('open');
+      }
+    }
+  </script>
+</body>
+</html>
